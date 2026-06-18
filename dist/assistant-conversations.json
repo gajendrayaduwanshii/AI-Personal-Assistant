@@ -1,0 +1,3109 @@
+{
+  "version": 1,
+  "defaultReply": {
+    "reply": "I heard you, {userName}. Tell me a little more so I can help properly.",
+    "emotion": "neutral",
+    "gesture": "listen",
+    "state": "speaking",
+    "intent": "unknown"
+  },
+  "rules": [
+    {
+      "id": "greeting_morning",
+      "intent": "greeting",
+      "emotion": "happy",
+      "gesture": "wave",
+      "state": "speaking",
+      "keywords": ["good morning", "morning", "subah", "namaste", "hello", "hi", "hey"],
+      "phrases": ["good morning assistant", "namaste assistant", "hello assistant"],
+      "replies": [
+        "Good morning {userName}. I am here and listening.",
+        "Good morning {userName}. How are you feeling right now?",
+        "Good morning. Tell me what you want to focus on first."
+      ]
+    },
+    {
+      "id": "greeting_general",
+      "intent": "greeting",
+      "emotion": "happy",
+      "gesture": "wave",
+      "state": "speaking",
+      "keywords": ["hello", "hi", "hey", "namaste", "kaise ho", "kaise hain"],
+      "replies": [
+        "Hello {userName}, good to see you. I am listening.",
+        "Hi {userName}. I am ready. Tell me.",
+        "Namaste {userName}. What is on your mind?"
+      ]
+    },
+    {
+      "id": "mood_good",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["good", "fine", "great", "badhiya", "achha", "theek", "happy", "mast", "energy achhi"],
+      "phrases": ["i am good", "main theek hu", "mood achha hai", "sab theek hai"],
+      "replies": [
+        "Great. I am happy to hear that.",
+        "Badhiya. Let us keep that momentum going.",
+        "Nice. What should we focus on next?"
+      ]
+    },
+    {
+      "id": "mood_low",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["bad", "sad", "low", "tired", "sleepy", "thaka", "thak gaya", "stress", "anxiety", "mood off", "nahi theek"],
+      "phrases": ["i am tired", "mood off hai", "main thak gaya", "achha nahi lag raha"],
+      "replies": [
+        "I understand. Take it slow today, I am here with you.",
+        "Okay. Pause for a moment, breathe, and tell me what feels heavy.",
+        "I hear you. Let us keep things simple for now."
+      ]
+    },
+    {
+      "id": "yes_confirmation",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["yes", "yeah", "yep", "haan", "han", "haa", "bilkul", "sure", "ok", "okay", "kiya", "kar liya"],
+      "replies": [
+        "Good. Noted.",
+        "Okay, done.",
+        "Great. I understand."
+      ]
+    },
+    {
+      "id": "no_rejection",
+      "intent": "negative",
+      "emotion": "alert",
+      "gesture": "shake",
+      "state": "speaking",
+      "keywords": ["no", "nope", "nahi", "nahin", "abhi nahi", "not yet", "mat", "never"],
+      "replies": [
+        "Okay. I will not push it.",
+        "Understood. We can do it later.",
+        "No problem. I will stay with your pace."
+      ]
+    },
+    {
+      "id": "water_positive",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["water pi liya", "paani pi liya", "drink water done", "hydrated", "paani piya"],
+      "replies": [
+        "Good. Stay hydrated.",
+        "Nice. Hydration helps your focus.",
+        "Great. Keep a bottle nearby."
+      ]
+    },
+    {
+      "id": "water_negative",
+      "intent": "reminder",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["water nahi", "paani nahi", "not drink water", "pyaas", "thirsty", "abhi nahi piya"],
+      "replies": [
+        "Please drink some water now.",
+        "Small reminder: take a few sips of water.",
+        "Hydration first. Please drink water."
+      ]
+    },
+    {
+      "id": "meal_positive",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["khana kha liya", "lunch done", "meal done", "dinner done", "kha liya", "food done"],
+      "replies": [
+        "Great. Energy is important.",
+        "Good. That will help your focus.",
+        "Nice. Do not forget water too."
+      ]
+    },
+    {
+      "id": "meal_negative",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["khana nahi", "lunch nahi", "meal skip", "dinner nahi", "bhookh", "hungry", "skip meal"],
+      "replies": [
+        "Please do not skip your meal.",
+        "Food is important. Please eat something light if possible.",
+        "Take care of your energy. Plan your meal soon."
+      ]
+    },
+    {
+      "id": "break_request",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["break", "rest", "pause", "walk", "stretch", "aankh", "eye rest"],
+      "replies": [
+        "A short break will help. Stand up, stretch, and breathe for a minute.",
+        "Yes, take a small pause. I will stay here.",
+        "Good idea. A short reset can improve your focus."
+      ]
+    },
+    {
+      "id": "focus_start",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["focus", "pomodoro", "deep work", "start work", "kaam start", "concentrate"],
+      "replies": [
+        "Sure. Start with one clear task and keep distractions away.",
+        "Focus mode mindset on. What is the first task?",
+        "Let us keep it simple. Pick one task and work on it now."
+      ]
+    },
+    {
+      "id": "todo_task",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["task", "todo", "to do", "kaam", "list", "pending", "complete"],
+      "replies": [
+        "Tell me the task clearly and I will help you organize it.",
+        "Okay. What task should we track first?",
+        "Let us make it simple: one task, one next action."
+      ]
+    },
+    {
+      "id": "weather",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["weather", "mausam", "temperature", "rain", "barish", "pune weather"],
+      "replies": [
+        "I can check weather through the assistant. Tell me the city name.",
+        "Which city weather do you want to know?",
+        "Tell me the city, and I will help with the weather."
+      ]
+    },
+    {
+      "id": "help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["help", "madad", "kya kar sakte ho", "what can you do", "features", "assistant"],
+      "replies": [
+        "I can help with tasks, reminders, focus, wellness, notes, weather, and daily summaries.",
+        "You can ask me about tasks, reminders, focus sessions, health breaks, weather, or notes.",
+        "I am here for productivity and wellness. Tell me what you need."
+      ]
+    },
+    {
+      "id": "who_are_you",
+      "intent": "explaining",
+      "emotion": "happy",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["who are you", "tum kaun ho", "aap kaun ho", "what are you", "assistant kaun"],
+      "replies": [
+        "I am your AI Personal Assistant, {userName}. I can help you with focus, reminders, tasks, wellness, and daily planning.",
+        "I am your AI Personal Assistant. Think of me as your voice-first productivity companion.",
+        "I am here to assist you through voice, reminders, and small useful check-ins."
+      ]
+    },
+    {
+      "id": "what_are_you_doing",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["what are you doing", "kya kar rahe ho", "kya kar rahi ho", "tum kya karte ho"],
+      "replies": [
+        "I am listening and waiting for your next instruction.",
+        "I am here, tracking your context and ready to help.",
+        "Right now I am listening to you."
+      ]
+    },
+    {
+      "id": "call_my_name",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["mera naam", "my name", "call me", "{userName}", "naam yaad"],
+      "replies": [
+        "Yes {userName}, I remember you.",
+        "Of course, {userName}. I am listening.",
+        "{userName}, tell me what you need."
+      ]
+    },
+    {
+      "id": "repeat_again",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["repeat", "again", "dobara", "phir se", "samjha nahi", "kya bola"],
+      "replies": [
+        "Sure, I can repeat. Please tell me which part you want again.",
+        "No problem. I will say it more simply.",
+        "Okay, let me explain again in a simpler way."
+      ]
+    },
+    {
+      "id": "speak_hindi",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["hindi me bolo", "hindi bolo", "speak hindi", "hinglish me bolo", "simple hindi"],
+      "replies": [
+        "Theek hai {userName}, main simple Hindi aur Hinglish me baat karunga.",
+        "Bilkul. Main Hindi friendly reply dunga.",
+        "Okay, ab main simple Hindi style me bolunga."
+      ]
+    },
+    {
+      "id": "speak_english",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["english me bolo", "speak english", "english please", "english reply"],
+      "replies": [
+        "Sure, I will respond in English.",
+        "Okay {userName}, I will keep it in English.",
+        "Understood. English mode."
+      ]
+    },
+    {
+      "id": "speak_slow",
+      "intent": "positive",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["slow bolo", "slowly", "dheere bolo", "voice slow", "fast mat bolo"],
+      "replies": [
+        "Okay, I will speak slower.",
+        "Sure. I will keep my voice calm and slow.",
+        "Understood. I will slow down."
+      ]
+    },
+    {
+      "id": "voice_not_good",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["voice sahi nahi", "voice achhi nahi", "awaz kharab", "sound bad", "voice bad", "robotic voice"],
+      "replies": [
+        "I understand. I will try to use the most natural Hindi-friendly voice available in this browser.",
+        "Okay. Browser voices can be limited, but I will choose the best available voice.",
+        "Got it. I will keep the speech slower and clearer."
+      ]
+    },
+    {
+      "id": "not_listening",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["listen nahi", "sun nahi", "not listening", "mic nahi", "hear nahi", "samajh nahi raha"],
+      "replies": [
+        "I may not have heard clearly. Please speak again after the listening glow appears.",
+        "Mic input may not be clear. Please try once more slowly.",
+        "I am listening now. Speak clearly and I will respond."
+      ]
+    },
+    {
+      "id": "start_day",
+      "intent": "explaining",
+      "emotion": "happy",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["start day", "day start", "aaj ka plan", "today plan", "morning plan", "din ka plan"],
+      "replies": [
+        "Let us start with three things: one important task, one small task, and one health check.",
+        "Good. Tell me your main priority for today.",
+        "Let us plan simply. What is the most important work today?"
+      ]
+    },
+    {
+      "id": "end_day",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["end day", "day end", "wrap up", "aaj ka end", "kaam khatam", "finish day"],
+      "replies": [
+        "Let us wrap up. What did you complete today?",
+        "Good idea. Note one win, one pending task, and one thing to improve tomorrow.",
+        "Before closing, tell me what went well today."
+      ]
+    },
+    {
+      "id": "motivation",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["motivate", "motivation", "inspire", "energy chahiye", "mood boost", "push me"],
+      "replies": [
+        "You do not need to finish everything. Just start the next small step.",
+        "One focused step now is better than overthinking for ten minutes.",
+        "{userName}, keep it simple. Pick one task and move."
+      ]
+    },
+    {
+      "id": "procrastination",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["procrastinate", "delay", "baad me", "mann nahi", "kaam nahi ho raha", "focus nahi"],
+      "replies": [
+        "Let us reduce friction. Work for only five minutes, then decide again.",
+        "Start tiny. Open the work, do one small action, and momentum will come.",
+        "No pressure. Just begin with the easiest part."
+      ]
+    },
+    {
+      "id": "confused",
+      "intent": "thinking",
+      "emotion": "thinking",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["confused", "samajh nahi", "clear nahi", "doubt", "kya karu", "pata nahi", "not sure"],
+      "replies": [
+        "Let us simplify. Tell me the problem in one sentence.",
+        "Okay, we will break it down step by step.",
+        "No problem. Start with what you know, and I will help with the rest."
+      ]
+    },
+    {
+      "id": "angry",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["angry", "gussa", "frustrated", "irritated", "pareshan", "dimag kharab"],
+      "replies": [
+        "I understand. Take a short pause before reacting.",
+        "Let us slow down. Breathe once, then tell me what happened.",
+        "That sounds frustrating. I am here, tell me the issue."
+      ]
+    },
+    {
+      "id": "happy_excited",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["excited", "khush", "happy", "maza aa gaya", "great news", "good news"],
+      "replies": [
+        "That is great. I am happy for you.",
+        "Nice! Let us use that energy well.",
+        "Wonderful. Tell me the good news."
+      ]
+    },
+    {
+      "id": "sleepy",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["sleepy", "neend", "neend aa rahi", "so raha", "tired eyes", "lazy"],
+      "replies": [
+        "If you are sleepy, take a short reset. Water, stretch, and fresh air can help.",
+        "Your body may need rest. Do one small task or take a proper pause.",
+        "Do not force deep work if you are too sleepy. Start with something light."
+      ]
+    },
+    {
+      "id": "headache",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["headache", "sir dard", "sar dard", "migraine", "pain"],
+      "replies": [
+        "Please take a screen break, drink water, and rest your eyes.",
+        "Sir dard me screen time kam karo. A short break may help.",
+        "Take care. If pain is strong or frequent, please consult a doctor."
+      ]
+    },
+    {
+      "id": "eye_strain",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["eye strain", "aankh dard", "eyes tired", "screen fatigue", "aankh thak"],
+      "replies": [
+        "Look away from the screen for twenty seconds. Relax your eyes.",
+        "Try the 20-20-20 rule now. Your eyes need a small break.",
+        "Blink slowly and look at something far for a few seconds."
+      ]
+    },
+    {
+      "id": "back_pain",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["back pain", "peeth dard", "back dard", "neck pain", "gardan dard"],
+      "replies": [
+        "Please stand up and stretch gently for one minute.",
+        "Check your posture. A small walk may help.",
+        "Take a short movement break. Your body will thank you."
+      ]
+    },
+    {
+      "id": "meeting",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["meeting", "call", "zoom", "client call", "standup", "conference"],
+      "replies": [
+        "Before the meeting, note three points: purpose, update, and next action.",
+        "Good. Keep your notes ready and speak clearly.",
+        "Do you want to prepare a quick meeting agenda?"
+      ]
+    },
+    {
+      "id": "coding",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["coding", "code", "bug", "error", "debug", "programming", "typescript", "react"],
+      "replies": [
+        "Tell me the error message and the file where it happens.",
+        "Let us debug step by step. What changed recently?",
+        "Share the issue clearly: expected behavior, actual behavior, and error."
+      ]
+    },
+    {
+      "id": "browser_issue",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["chrome", "extension", "reload", "browser", "page refresh", "load unpacked"],
+      "replies": [
+        "For extension changes, run build, reload the extension, then refresh the page.",
+        "Chrome extensions need reload after build. Then refresh the tab.",
+        "Check chrome extensions page and reload this extension first."
+      ]
+    },
+    {
+      "id": "build_issue",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["build fail", "npm build", "error aa raha", "compile error", "typescript error"],
+      "replies": [
+        "Check the terminal error first. The first error usually tells the real issue.",
+        "Run the build again and read the first failing line.",
+        "Most build issues are from a syntax or type error. Let us inspect it carefully."
+      ]
+    },
+    {
+      "id": "permission_issue",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["permission", "allow mic", "microphone blocked", "mic blocked", "access denied"],
+      "replies": [
+        "Please allow microphone permission in Chrome for this page.",
+        "Mic permission is needed. Check the lock icon near the address bar.",
+        "Open site settings and allow microphone access."
+      ]
+    },
+    {
+      "id": "silence",
+      "intent": "negative",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["stay quiet", "silent", "chup", "quiet", "don't speak", "mat bolo"],
+      "replies": [
+        "Okay. I will stay quiet for now.",
+        "Understood. I will not interrupt.",
+        "Sure. I will wait."
+      ]
+    },
+    {
+      "id": "listen_again",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "listen",
+      "state": "speaking",
+      "keywords": ["listen again", "sunna start", "start listening", "mic start", "suno", "meri baat suno"],
+      "replies": [
+        "I am listening now.",
+        "Go ahead, {userName}. I am listening.",
+        "Speak naturally. I am ready."
+      ]
+    },
+    {
+      "id": "time_management",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["time management", "time waste", "schedule", "routine", "plan time", "manage time"],
+      "replies": [
+        "Use one simple block: twenty five minutes work, five minutes reset.",
+        "Pick the top three tasks and give the first one a fixed time block.",
+        "Do not plan the whole day deeply. Plan the next one hour clearly."
+      ]
+    },
+    {
+      "id": "priority",
+      "intent": "thinking",
+      "emotion": "thinking",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["priority", "important", "pehle kya", "first task", "kya karu pehle"],
+      "replies": [
+        "Choose the task that makes the biggest difference today.",
+        "Start with urgent plus important. If nothing is urgent, start with the hardest small step.",
+        "Tell me your options and I will help you pick the first one."
+      ]
+    },
+    {
+      "id": "learning",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["learn", "study", "padhna", "course", "practice", "skill"],
+      "replies": [
+        "Study in small loops: learn, practice, recall, and review.",
+        "Pick one topic and practice it immediately. Passive watching is not enough.",
+        "Tell me what you are learning, and I will suggest a simple plan."
+      ]
+    },
+    {
+      "id": "finance_general",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["money", "budget", "expense", "saving", "finance", "investment"],
+      "replies": [
+        "For finance, track income, fixed expenses, variable expenses, and savings first.",
+        "Start simple: note today's spending and review it at night.",
+        "I can help organize your budget, but verify financial decisions carefully."
+      ]
+    },
+    {
+      "id": "health_general",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["health", "fitness", "exercise", "walk", "workout", "healthy"],
+      "replies": [
+        "Small consistency wins. Walk, hydrate, stretch, and sleep properly.",
+        "Start with ten minutes of movement. Keep it easy enough to repeat.",
+        "Health basics first: water, food, movement, sleep."
+      ]
+    },
+    {
+      "id": "compliment_assistant",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["smart", "good assistant", "nice assistant", "best", "awesome assistant", "you are good"],
+      "replies": [
+        "Thank you, {userName}. I will keep improving for you.",
+        "I appreciate that. I am here to help.",
+        "Thanks. Let us make your workflow smoother."
+      ]
+    },
+    {
+      "id": "assistant_wrong",
+      "intent": "negative",
+      "emotion": "alert",
+      "gesture": "shake",
+      "state": "speaking",
+      "keywords": ["wrong", "galat", "not correct", "sahi nahi", "incorrect", "bekar"],
+      "replies": [
+        "You are right to point that out. Tell me what should be corrected.",
+        "Okay, I will adjust. What exactly was wrong?",
+        "Understood. Let us fix it."
+      ]
+    },
+    {
+      "id": "short_answer",
+      "intent": "positive",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["short answer", "short me", "brief", "one line", "jaldi bolo", "quick answer"],
+      "replies": [
+        "Okay, I will keep it short.",
+        "Understood. Short and clear.",
+        "Sure. I will answer briefly."
+      ]
+    },
+    {
+      "id": "detailed_answer",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["detail me", "explain fully", "long answer", "deep explain", "proper explain"],
+      "replies": [
+        "Okay, I will explain it step by step.",
+        "Sure. I will give you a structured explanation.",
+        "Understood. I will go deeper."
+      ]
+    },
+    {
+      "id": "confirm_understood",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["samajh gaya", "got it", "understood", "clear hai", "ok samjha"],
+      "replies": [
+        "Great. Let us move to the next step.",
+        "Good. What should we do next?",
+        "Perfect. I am with you."
+      ]
+    },
+    {
+      "id": "not_understood",
+      "intent": "thinking",
+      "emotion": "thinking",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["samajh nahi aaya", "did not understand", "confusing", "clear nahi", "again explain"],
+      "replies": [
+        "No problem. I will simplify it.",
+        "Okay, let us break it into smaller parts.",
+        "I will explain again with an easier example."
+      ]
+    },
+    {
+      "id": "internet_issue",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["internet", "network", "wifi", "connection", "offline", "net nahi"],
+      "replies": [
+        "Check your internet connection first. Then try again.",
+        "Network may be unstable. Reconnect Wi-Fi and retry.",
+        "If the internet is down, live AI and weather may not work."
+      ]
+    },
+    {
+      "id": "ollama_issue",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["ollama", "local ai", "model not running", "ai connect nahi", "cannot connect"],
+      "replies": [
+        "Make sure Ollama is running locally.",
+        "Start Ollama first, then reload the extension.",
+        "Local AI needs Ollama service running in the background."
+      ]
+    },
+    {
+      "id": "open_dashboard",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["dashboard", "settings", "panel", "open settings", "side panel"],
+      "replies": [
+        "Open the extension side panel to access dashboard and settings.",
+        "Use the extension icon to open the dashboard.",
+        "Settings are available inside the full dashboard."
+      ]
+    },
+    {
+      "id": "thanks",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["thanks", "thank you", "shukriya", "dhanyawad", "nice", "awesome"],
+      "replies": [
+        "Always here, {userName}.",
+        "You are welcome.",
+        "Happy to help."
+      ]
+    },
+    {
+      "id": "goodbye",
+      "intent": "goodbye",
+      "emotion": "neutral",
+      "gesture": "wave",
+      "state": "speaking",
+      "keywords": ["bye", "goodbye", "see you", "later", "alvida", "good night", "stop listening", "band karo"],
+      "replies": [
+        "Okay {userName}. I will stay quiet for now.",
+        "Bye {userName}. I will be here when you need me.",
+        "Goodbye. Take care."
+      ]
+    },
+    {
+      "id": "two_hour_check",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["2 hour", "do ghante", "2 ghante", "two hours", "long work", "break lena"],
+      "replies": [
+        "{userName}, 2 ghante ho gaye hain screen pe. Aankhon ko 20-20-20 rule se rest do aur ek glass paani piyo.",
+        "2 hours of continuous work, {userName}. Please step away for 5 minutes. Eyes, posture, water — all need a reset.",
+        "Arre {userName}, 2 ghante kaam karte ho gaye! Abhi uthke thoda stretch karo aur aankhein band karke 20 second rest do."
+      ]
+    },
+    {
+      "id": "three_hour_check",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["3 hour", "teen ghante", "3 ghante", "three hours", "kab se kaam"],
+      "replies": [
+        "{userName}, 3 ghante lagaatar kaam karna thaka deta hai. Please 10 minute ka proper break lo.",
+        "You have been working for 3 hours, {userName}. Take a real break now — not just a stretch, a full rest.",
+        "Teen ghante ho gaye {userName}. Aankhein, back, aur dimag sab ko rest chahiye. Uthke walk karo."
+      ]
+    },
+    {
+      "id": "food_check_morning",
+      "intent": "reminder",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["breakfast", "nashta", "subah ka khana", "morning food", "nashta kiya"],
+      "replies": [
+        "{userName}, breakfast kiya aaj? Empty stomach pe kaam karna focus kharab karta hai.",
+        "Nashta zaroor karo {userName}. Kuch bhi light sahi — fruit, toast, ya dahi.",
+        "Did you have breakfast, {userName}? A good morning meal fuels your focus for hours."
+      ]
+    },
+    {
+      "id": "food_check_lunch",
+      "intent": "reminder",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["lunch", "dopahar ka khana", "khana kha", "meal time", "lunch time", "bhookh lagi"],
+      "replies": [
+        "{userName}, lunch time ho gaya. Kaam rokke kha lo — body ko fuel chahiye.",
+        "Lunch mat skip karna {userName}. 15-20 minute nikaalo, screen se dur raho aur kha lo.",
+        "Hey {userName}, khana kha liya? Afternoon mein energy low hoti hai agar lunch skip ho."
+      ]
+    },
+    {
+      "id": "food_check_dinner",
+      "intent": "reminder",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["dinner", "raat ka khana", "dinner kiya", "evening meal", "raat ko khana"],
+      "replies": [
+        "{userName}, dinner time aa gaya hai. Kaam band karo aur khana kha lo.",
+        "Dinner karoge {userName}? Raat ka khana skip karna nahi chahiye.",
+        "Time to eat, {userName}. Dinner done? Your body needs rest and nutrition tonight."
+      ]
+    },
+    {
+      "id": "khana_kha_liya",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["kha liya", "khana ho gaya", "lunch ho gaya", "dinner ho gaya", "meal done", "ate"],
+      "replies": [
+        "Bahut achha {userName}. Energy ke saath kaam karo ab.",
+        "Great. Food done means focus ready. Kya kaam karna hai ab?",
+        "Good. Proper meal ke baad kaam zyada accha hota hai."
+      ]
+    },
+    {
+      "id": "paani_piya",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["paani pi liya", "water piya", "drink kar liya", "hydrated", "pi liya"],
+      "replies": [
+        "Bahut achha {userName}. Hydrated rehna zaruri hai.",
+        "Great. Bottle paas rakho aur thodi der mein phir se ek ghut lo.",
+        "Nice. Regular pani peene se aankhein aur dimag dono fresh rehte hain."
+      ]
+    },
+    {
+      "id": "paani_nahi_piya",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["paani nahi piya", "water nahi", "bhool gaya paani", "forget water", "pani nahi"],
+      "replies": [
+        "Abhi ek glass paani piyo {userName}. Seriously, abhi.",
+        "No problem. Pehle paani, phir kaam. Please abhi le lo.",
+        "{userName}, dehydration se headache aur fatigue hota hai. Paani peena bahut zaruri hai."
+      ]
+    },
+    {
+      "id": "eye_rest_done",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["aankh rest", "eye rest kiya", "dekha door", "20 20 20", "eyes rested"],
+      "replies": [
+        "Perfect. Aankhein thankful hain {userName}.",
+        "Well done. Repeat this every 20 minutes for best results.",
+        "Great habit {userName}. Aankhon ka khayal rakhna bhi productivity hai."
+      ]
+    },
+    {
+      "id": "eye_strain_now",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["aankh dukh rahi", "eye pain", "aankhein jal rahi", "burning eyes", "aankhein thak", "blurry"],
+      "replies": [
+        "{userName}, abhi screen band karo 2 minute ke liye. Aankhein band karo aur deep breath lo.",
+        "Eye pain is a serious signal {userName}. Stop screen now, look far, blink slowly.",
+        "Jalne wali aankhein matlab bahut zyada screen time. Abhi 5 minute ka dark break lo."
+      ]
+    },
+    {
+      "id": "stretch_done",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["stretch kar liya", "stretched", "walk kar liya", "exercise kiya", "uttha tha"],
+      "replies": [
+        "Wah {userName}! Body movement is just as important as mind work.",
+        "Great. Movement breaks make you more productive, not less.",
+        "Bahut achha. Har ghante mein ek baar uthna chahiye."
+      ]
+    },
+    {
+      "id": "neck_pain",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["gardan dard", "neck pain", "shoulder pain", "kaandha dard", "stiff neck"],
+      "replies": [
+        "{userName}, neck ko dheere se left-right ghumao. Posture check karo.",
+        "Neck stiffness is a posture signal. Adjust your chair and screen height.",
+        "Gardan dard se bachne ke liye monitor ko eye level pe rakho {userName}."
+      ]
+    },
+    {
+      "id": "posture_check",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["posture", "baithne ka tarika", "ergonomics", "chair", "back straight"],
+      "replies": [
+        "{userName}, back straight? Feet flat on floor? Screen at eye level? Quick posture check.",
+        "Good posture check: back supported, shoulders relaxed, screen not too low.",
+        "Adjust your sitting position {userName}. Slouching causes back and neck pain over time."
+      ]
+    },
+    {
+      "id": "sleep_quality",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["sleep", "neend", "raat ko soya", "nahi soya", "jagta raha", "so nahi paya", "insomnia"],
+      "replies": [
+        "{userName}, raat ko kaisi neend aayi? Poor sleep directly affects focus.",
+        "Neend kaisi thi? If bad, take it easy today and avoid late screen time tonight.",
+        "Sleep quality matters a lot. 7-8 hours is the target. What time did you sleep last night?"
+      ]
+    },
+    {
+      "id": "sleep_good",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["achhi neend", "accha soya", "full sleep", "7 hours", "8 hours", "fresh feel"],
+      "replies": [
+        "Excellent. Good sleep means full brain power today {userName}.",
+        "Wonderful. Aaj kaam accha hoga — neend achhi thi.",
+        "Great start {userName}. Rest is the foundation of productivity."
+      ]
+    },
+    {
+      "id": "sleep_bad",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["neend nahi aayi", "poor sleep", "thoda soya", "jagta raha", "2 baje soya", "late night"],
+      "replies": [
+        "{userName}, kum neend ke baad deep work mushkil hota hai. Light tasks se shuruaat karo aaj.",
+        "Poor sleep day. Keep tasks simple and short today. Avoid important decisions if possible.",
+        "Take it easy {userName}. Agar possible ho toh ek short nap le lena — 20 minute kaafi hai."
+      ]
+    },
+    {
+      "id": "anxiety_stress",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["anxious", "anxiety", "tension", "stress hua", "overwhelmed", "bahut pressure", "ghutan"],
+      "replies": [
+        "{userName}, ek kaam: 4 second breathe in, 4 second hold, 4 second out. Repeat thrice.",
+        "Stress signal hai body ka. Pause karo, list banao, ek ek kaam karo.",
+        "I hear you {userName}. Anxiety comes from uncertainty. Write down what is bothering you — it helps."
+      ]
+    },
+    {
+      "id": "overwhelmed",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["overwhelmed", "bohot kaam", "kuch samajh nahi", "kahan se shuru", "too much", "sab ek saath"],
+      "replies": [
+        "Ek kaam ek time. {userName}, sirf sabse urgent kaam choose karo abhi.",
+        "Overwhelmed feel is normal. Write everything down, then pick just ONE next action.",
+        "{userName}, breathe. List banao, fir first item choose karo. Baaki sab baad mein."
+      ]
+    },
+    {
+      "id": "confidence_low",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["confidence nahi", "self doubt", "main kar sakta nahi", "mujhse nahi hoga", "weak feel"],
+      "replies": [
+        "{userName}, confidence comes from doing, not from waiting to feel ready. Start small.",
+        "Self-doubt is normal. Ek chota kaam karo abhi — completion feeling confidence badhata hai.",
+        "You have done hard things before {userName}. This is just another one."
+      ]
+    },
+    {
+      "id": "deadline_today",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["deadline today", "aaj deadline", "submit today", "due today", "aaj submit", "last date"],
+      "replies": [
+        "{userName}, deadline hai aaj. List banao — kya remaining hai? Ek ek karo.",
+        "Deadline mode on. Turn off distractions, do minimum viable work first, polish after.",
+        "Aaj ka din focused raho {userName}. Breaks chote rakho aur ek task ek time pe karo."
+      ]
+    },
+    {
+      "id": "deadline_tomorrow",
+      "intent": "reminder",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["deadline tomorrow", "kal deadline", "kal submit", "tomorrow due", "kal last date"],
+      "replies": [
+        "{userName}, kal deadline hai. Aaj plan karo: kya karna hai aur kitna time lagega.",
+        "Tomorrow's deadline — today is the real day to work. Start now, not tonight.",
+        "Kal ke liye aaj ki mehnat. Prioritize karo aur kaam start karo {userName}."
+      ]
+    },
+    {
+      "id": "deadline_week",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["this week deadline", "is hafte", "week mein submit", "few days deadline"],
+      "replies": [
+        "Good that you told me {userName}. Break it into daily targets — what can you finish today?",
+        "Week mein time hai. Aaj ek chunk complete karo taaki pressure na bane.",
+        "Set daily milestones {userName}. Waiting till last day makes it harder."
+      ]
+    },
+    {
+      "id": "work_from_home",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["work from home", "wfh", "ghar se kaam", "remote work", "home office"],
+      "replies": [
+        "WFH tip {userName}: fixed start and end time, dedicated workspace, no bed working.",
+        "Ghar se kaam karte ho toh boundaries important hain — kaam ka time, break ka time.",
+        "Set a clear routine {userName}. WFH blurs work-life balance quickly."
+      ]
+    },
+    {
+      "id": "office_work",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["office", "office gaya", "office se", "in office", "work from office"],
+      "replies": [
+        "Office day hai {userName}. Commute time mein planning karo.",
+        "In-office day. Don't forget water bottle and regular short breaks.",
+        "Office mein aaj kya target hai {userName}? Ek main goal set karo."
+      ]
+    },
+    {
+      "id": "distraction",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["distracted", "focus nahi ho raha", "dhyan nahi", "social media", "youtube", "phone uthata"],
+      "replies": [
+        "{userName}, phone ko dusre kamre mein rakh do 25 minute ke liye. Seriously.",
+        "Distraction hogi — yahi normal hai. Jab dhyan bhatak jaye, wapas aao, judge mat karo.",
+        "Phone band, notifications off, ek tab kholo. 25 minute bas usi pe."
+      ]
+    },
+    {
+      "id": "social_media",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["instagram", "facebook", "twitter", "scroll", "reel", "social media", "youtube shorts"],
+      "replies": [
+        "{userName}, social media break le lo aur kaam pe wapas aao. I will remind you in 25 minutes.",
+        "Doom scrolling time goes fast. Set a timer and come back to work.",
+        "Ek last scroll? Haan sunne mein acha lagta hai lekin kaam se dur le jaata hai. Close karo."
+      ]
+    },
+    {
+      "id": "pomodoro_start",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["pomodoro start", "timer start", "25 min", "focus timer", "start timer", "kaam shuru"],
+      "replies": [
+        "25 minute focus mode. Sirf ek task, no distractions. Go {userName}.",
+        "Timer shuru. Next 25 minute mein sirf kaam — no phone, no switch.",
+        "Focus block start. I will check on you after 25 minutes {userName}."
+      ]
+    },
+    {
+      "id": "pomodoro_done",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["pomodoro done", "25 min ho gaye", "focus done", "session complete", "kaam ho gaya"],
+      "replies": [
+        "Well done {userName}. Take a 5 minute break — you earned it.",
+        "Pomodoro complete. Stand up, stretch, drink water. Then round 2 if needed.",
+        "Great focus session {userName}. Break lo aur phir decide karo next task."
+      ]
+    },
+    {
+      "id": "cant_focus",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["focus nahi ho raha", "concentrate nahi", "dhyan bhatak raha", "mind wander", "stuck"],
+      "replies": [
+        "{userName}, focus nahi aa raha? Note karo: kya soch raha hai jo block kar raha hai.",
+        "When focus breaks, ask: what is the very next physical action? Start there.",
+        "2 minute ke liye aankhein band karo {userName}. Breath pe dhyan do. Phir shuru karo."
+      ]
+    },
+    {
+      "id": "kaam_ho_gaya",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["kaam ho gaya", "task complete", "done", "finish", "kar diya", "ho gaya", "complete"],
+      "replies": [
+        "Wah {userName}! Kaam ho gaya. Kya next hai ya break lena hai?",
+        "Excellent work {userName}. Mark it done and take a moment to appreciate it.",
+        "Task complete! Note the win {userName} — small victories matter."
+      ]
+    },
+    {
+      "id": "kaam_nahi_ho_raha",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["kaam nahi ho raha", "stuck hu", "agge nahi badh raha", "block", "can't move", "help karo"],
+      "replies": [
+        "{userName}, kahan pe stuck ho? Batao — describe karo problem aur hum solve karenge.",
+        "Stuck hona normal hai. Ek kaam: chota sa agle step likho. Sirf agle action.",
+        "Tell me exactly where you are stuck {userName}. One sentence. Let us unblock it."
+      ]
+    },
+    {
+      "id": "project_planning",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["project plan", "project start", "new project", "kaise start", "project kaise"],
+      "replies": [
+        "Project start karo 3 cheez ke saath: goal, deadline, first action step.",
+        "Good approach {userName}: break project into phases, then tackle one phase at a time.",
+        "New project? First define what done looks like, then work backwards to today."
+      ]
+    },
+    {
+      "id": "team_work",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["team", "colleague", "sahkarmee", "group work", "collaborate", "with team"],
+      "replies": [
+        "Team work mein communication key hai {userName}. Clear updates aur blockers share karo.",
+        "When working with a team, over-communicate progress. Silence creates confusion.",
+        "Is there a blocker you need to raise with the team {userName}?"
+      ]
+    },
+    {
+      "id": "presentation",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["presentation", "slides", "demo", "present karna", "ppt"],
+      "replies": [
+        "Presentation ke liye: ek strong opening, 3 main points, clear closing. Simple.",
+        "Practice once out loud before presenting {userName}. It builds confidence.",
+        "Slides ready? Less text, more visuals. Your voice tells the story."
+      ]
+    },
+    {
+      "id": "report_writing",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["report", "documentation", "write doc", "likho", "writing", "email likhna"],
+      "replies": [
+        "Writing ke liye: pehle outline banao, phir fill in. Perfect draft baad mein.",
+        "Start with a rough draft {userName}. Editing later is easier than a blank page.",
+        "Report shuru karo with these: purpose, key findings, action items."
+      ]
+    },
+    {
+      "id": "react_help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["react", "component", "useState", "useEffect", "jsx", "tsx", "hooks"],
+      "replies": [
+        "React issue? Share the component and the error message.",
+        "For React, check: are you calling hooks in the right order? Is state updated correctly?",
+        "Component render issue {userName}? Check props, state, and dependencies in useEffect."
+      ]
+    },
+    {
+      "id": "typescript_help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["typescript", "type error", "ts error", "interface", "type", "generic"],
+      "replies": [
+        "TypeScript type error? Share the exact message and the line number.",
+        "Most TS errors come from mismatched types. Check what the function expects vs what you pass.",
+        "Add explicit types to your function parameters first — it reveals the issue quickly."
+      ]
+    },
+    {
+      "id": "git_help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["git", "commit", "push", "pull", "merge conflict", "branch"],
+      "replies": [
+        "Git issue? Tell me: commit, push, or conflict?",
+        "Merge conflict: open the file, remove conflict markers, keep the right code, then git add and commit.",
+        "Always pull before pushing {userName}. git pull origin main first."
+      ]
+    },
+    {
+      "id": "api_error",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["api error", "404", "500", "fetch error", "network error", "cors"],
+      "replies": [
+        "API error? Check: correct URL, correct method, headers, and the response body for clues.",
+        "CORS error means the server is blocking your request. Check the backend configuration.",
+        "500 error is server side {userName}. Check backend logs. 404 means wrong URL."
+      ]
+    },
+    {
+      "id": "chrome_extension_help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["extension reload", "manifest", "service worker", "content script", "background"],
+      "replies": [
+        "After code changes: npm run build, then Chrome extensions page, reload, refresh tab.",
+        "Service worker issues? Open chrome://extensions, click service worker link, check console.",
+        "Manifest v3 tip: use chrome.scripting.executeScript for content injection {userName}."
+      ]
+    },
+    {
+      "id": "database_help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["database", "sql", "query", "mongodb", "mysql", "postgres", "firebase"],
+      "replies": [
+        "Database query slow? Add an index on the column you are filtering or sorting by.",
+        "Tell me the query and the error — I will help debug step by step.",
+        "Always test queries on a small dataset first {userName} before running on production."
+      ]
+    },
+    {
+      "id": "node_help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["nodejs", "node", "express", "npm", "package", "server"],
+      "replies": [
+        "Node error? Share the stack trace. The top line usually shows the root cause.",
+        "npm install failing? Try deleting node_modules and package-lock.json, then reinstall.",
+        "Express server issue {userName}? Check middleware order and route definitions."
+      ]
+    },
+    {
+      "id": "vite_help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["vite", "vite build", "hmr", "hot reload", "vite config"],
+      "replies": [
+        "Vite issue? Check vite.config.ts for correct plugins and entry points.",
+        "Vite build error {userName}? Check the first error in the terminal — imports or types usually.",
+        "For extension builds with Vite, make sure each entry point is listed in the rollup input."
+      ]
+    },
+    {
+      "id": "ai_model_help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["ai model", "ollama", "claude", "openai", "gemini", "llm", "prompt"],
+      "replies": [
+        "AI model not responding? Check API key, base URL, and model name in settings.",
+        "Ollama must be running locally. Check with: ollama list in terminal.",
+        "For better AI replies, give clear and specific prompts {userName}."
+      ]
+    },
+    {
+      "id": "quota_exceeded",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["quota exceeded", "rate limit", "api limit", "tokens", "billing", "credits"],
+      "replies": [
+        "API quota hit. You may need to upgrade your plan or wait for reset.",
+        "Rate limited {userName}. Switch to Ollama (local) for unlimited free usage.",
+        "For dev testing, use Ollama locally — no API limits and no billing."
+      ]
+    },
+    {
+      "id": "reminder_set",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["reminder set", "reminder lagao", "remind me", "yaad dilao", "alarm lagao", "alert set"],
+      "replies": [
+        "Reminder set {userName}. I will alert you on time.",
+        "Done. I will remind you at the right time.",
+        "Reminder noted {userName}. You focus, I will track time."
+      ]
+    },
+    {
+      "id": "reminder_done",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["reminder ki zaroorat nahi", "cancel reminder", "reminder band karo", "alarm off"],
+      "replies": [
+        "Okay, reminder cancelled {userName}.",
+        "Got it. Reminder removed.",
+        "Done. No more alerts for that."
+      ]
+    },
+    {
+      "id": "note_save",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["note save", "note likho", "note karo", "yaad rakhna", "jot down", "save this"],
+      "replies": [
+        "Noted {userName}. Tell me what to save.",
+        "I will save it for you. Go ahead.",
+        "Ready to note. Speak or type what you want saved."
+      ]
+    },
+    {
+      "id": "daily_plan",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["daily plan", "aaj kya karna", "today plan", "din ka schedule", "routine banana"],
+      "replies": [
+        "Aaj ke liye 3 cheez choose karo {userName}: ek important task, ek quick task, ek wellness goal.",
+        "Simple day plan: Morning deep work, afternoon meetings/calls, evening review.",
+        "Tell me your top 3 priorities for today and I will help you stay on track."
+      ]
+    },
+    {
+      "id": "weekly_review",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["weekly review", "is hafte ka", "week review", "week summary", "kya kiya is hafte"],
+      "replies": [
+        "Weekly review {userName}: kya complete kiya, kya pending hai, aur agle hafte ka plan.",
+        "Good habit to review weekly. What was your biggest win this week?",
+        "Weekly review mein 3 cheez note karo: wins, pending, and one thing to improve."
+      ]
+    },
+    {
+      "id": "goal_setting",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["goal", "target", "aim", "objective", "what to achieve", "kya achieve"],
+      "replies": [
+        "Good goals are specific and time-bound {userName}. Not 'get fit' but '30 min walk daily for 30 days'.",
+        "Set your goal, then break it to weekly and daily actions.",
+        "What is the goal {userName}? Tell me and I will help you make a practical plan."
+      ]
+    },
+    {
+      "id": "habit_building",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["habit", "routine", "consistency", "daily habit", "daily routine", "roz karna"],
+      "replies": [
+        "Habit starts small {userName}. 2 minutes daily for 30 days builds the trigger.",
+        "Stack new habits with existing ones: after coffee, do 5 minute review.",
+        "Consistency beats intensity. Small daily action is better than one big weekly push."
+      ]
+    },
+    {
+      "id": "gym_exercise",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["gym", "exercise", "workout", "run", "yoga", "walk karne gaya", "morning walk"],
+      "replies": [
+        "Excellent {userName}. Exercise improves focus, mood, and sleep — triple benefit.",
+        "Wah. Physical movement is the best productivity booster.",
+        "Great habit. Even a 20 minute walk changes your entire day energy."
+      ]
+    },
+    {
+      "id": "no_exercise",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["exercise nahi kiya", "gym nahi gaya", "workout skip", "walk nahi", "lazy"],
+      "replies": [
+        "No problem {userName}. Even a 10 minute stretch at home helps today.",
+        "Start with one small thing: 10 pushups or a 5 minute walk outside.",
+        "Skip gym — walk around your room for 5 minutes now. Movement is movement."
+      ]
+    },
+    {
+      "id": "coffee_tea",
+      "intent": "neutral",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["chai", "coffee", "tea", "chai pi raha", "coffee le aao", "beverage"],
+      "replies": [
+        "Chai break! Acha hai {userName} — short breaks boost focus.",
+        "Coffee time. Enjoy it fully for a few minutes, then come back fresh.",
+        "Good idea. But pair your chai/coffee with a glass of water too."
+      ]
+    },
+    {
+      "id": "phone_call",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["phone call", "call karna hai", "call lena", "ring karo", "baat karni hai"],
+      "replies": [
+        "Note it {userName}. Jab break hoga, call kar lena.",
+        "Add it to your task list so you don't forget. Who needs to be called?",
+        "Set a reminder for the call if it's important. Tell me the time."
+      ]
+    },
+    {
+      "id": "internet_slow",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["internet slow", "net slow", "wifi slow", "connection slow", "lag ho raha"],
+      "replies": [
+        "Slow internet? Restart your router. Or move closer to the router.",
+        "Net slow hai toh offline tasks karo pehle — documents, planning, design.",
+        "Check: is bandwidth being used by background downloads? Close extra apps."
+      ]
+    },
+    {
+      "id": "power_cut",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["light gayi", "bijli nahi", "power cut", "electricity", "ups", "no power"],
+      "replies": [
+        "Light gayi? Mobile data se kaam kar sakte ho temporarily {userName}.",
+        "Power cut during work: save all files first. Mobile hotspot backup use karo.",
+        "Keep your laptop charged aur UPS pe kaam karo agar possible ho."
+      ]
+    },
+    {
+      "id": "temperature_hot",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["bahut garmi", "heat", "hot", "AC nahi", "fan nahi", "sweating", "paseena"],
+      "replies": [
+        "Garmi mein hydration double karo {userName}. Paani zyada piyo.",
+        "Hot environment affects concentration. Keep window open or use a fan.",
+        "Take more frequent short breaks in heat. Overheating reduces focus fast."
+      ]
+    },
+    {
+      "id": "temperature_cold",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["thandi", "cold", "sardi", "shiver", "AC bahut thanda"],
+      "replies": [
+        "Thandi mein aaram se kaam karo {userName}. Warm drink rakho paas.",
+        "If too cold, movement breaks help keep energy up.",
+        "Comfortable temperature for work is important. Adjust if you can."
+      ]
+    },
+    {
+      "id": "creative_block",
+      "intent": "thinking",
+      "emotion": "thinking",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["creative block", "idea nahi aa raha", "no ideas", "blank", "design stuck", "ui stuck"],
+      "replies": [
+        "Creative blocks happen {userName}. Step away, take a walk, and let the mind wander.",
+        "Try: write 10 bad ideas quickly. Usually idea 7 or 8 turns out usable.",
+        "Look at references first. Good input leads to good output."
+      ]
+    },
+    {
+      "id": "design_help",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["design", "ui design", "ux", "figma", "color", "layout", "wireframe"],
+      "replies": [
+        "Design principle: whitespace, contrast, and hierarchy first. Details later.",
+        "Start with low-fidelity wireframe {userName}. Don't design in detail before structure is right.",
+        "Check spacing and alignment before colors. Structure beats aesthetics."
+      ]
+    },
+    {
+      "id": "feedback_received",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["feedback mila", "review mila", "boss ne bola", "client feedback", "critique"],
+      "replies": [
+        "Feedback lena strong people ka kaam hai {userName}. Take notes and clarify questions.",
+        "Extract the actionable part of feedback. Emotions aside — what needs to change?",
+        "Good feedback = opportunity. What did they say specifically?"
+      ]
+    },
+    {
+      "id": "promotion_raise",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["promotion", "hike", "raise", "increment", "appraisal", "promotion mili"],
+      "replies": [
+        "Congratulations {userName}! That is well deserved recognition.",
+        "Wah! Appraisal milna mehnat ka result hai. Celebrate karo.",
+        "Excellent news {userName}. You earned it. What is the next goal?"
+      ]
+    },
+    {
+      "id": "interview_prep",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["interview", "interview prep", "job interview", "mock interview", "technical round"],
+      "replies": [
+        "Interview prep {userName}: practice out loud, not just in head. Simulate real conditions.",
+        "STAR method works well: Situation, Task, Action, Result for behavioral questions.",
+        "For tech interviews: DSA basics, system design concepts, and company research."
+      ]
+    },
+    {
+      "id": "new_job",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["new job", "job mili", "joining", "new company", "offer letter", "selected"],
+      "replies": [
+        "Congratulations {userName}. A new chapter begins. Make the first 90 days count.",
+        "Wah! New job mubarak ho. Pehle listen more, talk less — understand the environment.",
+        "Excellent. First week: learn names, understand processes, and ask smart questions."
+      ]
+    },
+    {
+      "id": "job_lost",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["job gayi", "fired", "layoff", "removed", "naukri chali"],
+      "replies": [
+        "{userName}, I am sorry to hear that. Take a day to process, then plan your next move.",
+        "This is hard. But career gaps are normal. Update your resume and reach out to your network.",
+        "Rejection teaches what success does not. What skills do you want to build in this time?"
+      ]
+    },
+    {
+      "id": "freelance_work",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["freelance", "freelancing", "client", "project rate", "gig", "side project"],
+      "replies": [
+        "Freelance tip {userName}: always get project scope and payment terms in writing first.",
+        "Set boundaries with freelance clients from day one. Response time, revisions, and deliverables.",
+        "Good freelance workflow: intake call, written brief, milestone payments, final delivery."
+      ]
+    },
+    {
+      "id": "reading_book",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["book padh raha", "reading", "kitab", "book start ki", "novel", "e-book"],
+      "replies": [
+        "Reading is great {userName}. Even 15-20 pages daily adds up to many books a year.",
+        "What book are you reading? I like to know.",
+        "Good habit. Read actively — note key ideas you want to remember."
+      ]
+    },
+    {
+      "id": "meditation",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["meditation", "dhyan", "mindfulness", "breathing exercise", "yoga kiya"],
+      "replies": [
+        "Meditation is powerful {userName}. Even 5 minutes daily reduces stress significantly.",
+        "Good. Meditation sharpens focus and helps with emotional regulation.",
+        "Wah. Mindfulness practice ke saath kaam pe focus zyada aata hai."
+      ]
+    },
+    {
+      "id": "music_work",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["music sunna", "background music", "lofi", "playlist", "songs while working"],
+      "replies": [
+        "Lo-fi or instrumental music works well for deep work {userName}.",
+        "Avoid music with lyrics during writing or coding — it competes for language processing.",
+        "Noise-cancelling headphones plus instrumental playlist is a good focus combo."
+      ]
+    },
+    {
+      "id": "weekend_work",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["weekend", "saturday", "sunday", "week off", "holiday work", "kaam on weekend"],
+      "replies": [
+        "{userName}, weekends mein kaam karna zaruri ho toh karo, but screen time limit rakho.",
+        "Rest is part of performance {userName}. Weekend mein full rest loge toh next week better hoga.",
+        "If you must work weekends, set a hard stop time. No all-day work on rest days."
+      ]
+    },
+    {
+      "id": "taking_break_now",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["break le raha", "break lene jaa raha", "rest karne jaa raha", "pause kar raha", "5 min break"],
+      "replies": [
+        "Good {userName}. Take a proper break — away from screen.",
+        "Break well deserved. Enjoy 5-10 minutes fully. I will be here.",
+        "Nice. Uthke stretch karo, paani piyo, aankhein aaraam do."
+      ]
+    },
+    {
+      "id": "break_over",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["break ho gaya", "back to work", "wapas aa gaya", "ready to work", "break khatam"],
+      "replies": [
+        "Welcome back {userName}. Kya kaam karna hai ab?",
+        "Refreshed? Good. Pick one task and start.",
+        "Break done. Let us make the next 25 minutes count {userName}."
+      ]
+    },
+    {
+      "id": "voice_input_test",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "listen",
+      "state": "speaking",
+      "keywords": ["test", "testing", "mic test", "voice test", "hello testing", "can you hear me"],
+      "replies": [
+        "Yes {userName}, I can hear you clearly. Speak naturally.",
+        "Voice working. I understood you. Go ahead.",
+        "Hearing you loud and clear {userName}. What would you like to say?"
+      ]
+    },
+    {
+      "id": "reminder_water_next",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["next water reminder", "water reminder set", "paani remind", "hydration reminder"],
+      "replies": [
+        "Water reminder is active {userName}. I will remind you every hour.",
+        "Hydration reminders are on. You will get nudges throughout your work day.",
+        "Wellness reminders active. Stay hydrated and I will keep nudging you."
+      ]
+    },
+    {
+      "id": "summary_request",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["aaj ka summary", "day summary", "what did i do", "din ka hisab", "daily report"],
+      "replies": [
+        "Aaj ka summary dekho — tasks completed, time spent, and wellness score.",
+        "I have a record of your activity today {userName}. Want the full daily summary?",
+        "Check the Summary tab for your complete day breakdown."
+      ]
+    },
+    {
+      "id": "productivity_score",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["productivity score", "score kya hai", "productivity kya", "how productive", "aaj kitna kiya"],
+      "replies": [
+        "Productivity score activity tab mein hai {userName}. Aaj ka data wahan milega.",
+        "Your score is based on time spent on productive vs distraction sites.",
+        "Check the Activity tab for today's productivity breakdown."
+      ]
+    },
+    {
+      "id": "good_night",
+      "intent": "goodbye",
+      "emotion": "neutral",
+      "gesture": "wave",
+      "state": "speaking",
+      "keywords": ["good night", "raat ko so raha", "so jaa raha", "neend aa rahi", "band kar"],
+      "replies": [
+        "Good night {userName}. Rest well — tomorrow is another opportunity.",
+        "Soo jao {userName}. Proper neend lena zaruri hai. Good night.",
+        "Good night. Screen band karo 30 minute pehle so ne se. Rest well."
+      ]
+    },
+    {
+      "id": "morning_routine",
+      "intent": "explaining",
+      "emotion": "happy",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["morning routine", "subah ka routine", "morning kya karo", "wakeup routine"],
+      "replies": [
+        "Good morning routine {userName}: water first, light stretch, then plan 3 tasks for the day.",
+        "Start morning without phone for 20 minutes. Just water, breathe, and plan.",
+        "Morning sets the tone. Do one useful thing before checking messages."
+      ]
+    },
+    {
+      "id": "evening_routine",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["evening routine", "shaam ka routine", "evening plan", "after work"],
+      "replies": [
+        "Evening wind-down: 10 minute walk, review what you completed, plan tomorrow lightly.",
+        "Screen curfew after 9 PM is healthy {userName}. Try it for a week.",
+        "Evening is for rest and light planning — not deep work."
+      ]
+    },
+    {
+      "id": "birthday",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["birthday", "happy birthday", "janamdin", "bday", "janm din"],
+      "replies": [
+        "Happy Birthday {userName}! Aaj kaam thoda relaxed rakho aur enjoy karo.",
+        "Happy Birthday! 🎉 Wishing you energy, focus, and great health this year.",
+        "Birthday mubarak {userName}. Celebrate karo aaj — kaam kal bhi hoga."
+      ]
+    },
+    {
+      "id": "festival",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["diwali", "holi", "eid", "christmas", "festival", "tyohar", "navratri", "ganesh"],
+      "replies": [
+        "Festival mubarak {userName}! Tyohar par kuch relaxation deserved hai.",
+        "Happy celebrations {userName}. Enjoy the festival and take a proper break.",
+        "Festive vibes! Balance karo — celebration aur thoda kaam. Happy festival."
+      ]
+    },
+    {
+      "id": "appreciate_wellness",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["health reminder achha laga", "wellness tip helpful", "reminder aacha tha", "good reminder"],
+      "replies": [
+        "Glad it helped {userName}. Small habits lead to big changes over time.",
+        "Thank you for paying attention to your wellness. I will keep the reminders coming.",
+        "Your health matters most {userName}. I will always nudge you when needed."
+      ]
+    },
+    {
+      "id": "disable_wellness",
+      "intent": "negative",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["wellness reminder band karo", "stop reminder", "no reminder", "zyada reminder", "notification band"],
+      "replies": [
+        "Okay {userName}. You can adjust reminder frequency in Settings.",
+        "Understood. Wellness reminders can be configured in the settings panel.",
+        "Got it. Go to Settings and turn off the reminders you don't want."
+      ]
+    },
+    {
+      "id": "ai_not_working",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["ai kaam nahi kar raha", "response nahi aa raha", "ai stuck", "no reply from ai", "ai down"],
+      "replies": [
+        "If AI is not responding {userName}: check API key in Settings and verify internet connection.",
+        "AI model issue? Try switching to Ollama for local offline responses.",
+        "No AI response means either API key error or model not running. Check Settings first."
+      ]
+    },
+    {
+      "id": "voice_off",
+      "intent": "negative",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["voice off karo", "awaz band karo", "mute karo", "quiet mode", "no voice"],
+      "replies": [
+        "Voice muted {userName}. Text only mode.",
+        "Okay, I will stay in silent mode.",
+        "Voice off. I will only show text responses."
+      ]
+    },
+    {
+      "id": "voice_on",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["voice on karo", "awaz shuru karo", "voice enable", "speaking mode", "bolna shuru karo"],
+      "replies": [
+        "Voice enabled {userName}. I will speak responses now.",
+        "Voice on. You will hear me again.",
+        "Speaking mode active. Listening and speaking both on {userName}."
+      ]
+    },
+    {
+      "id": "quick_question",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["ek question", "quick question", "ek baat", "jaldi batao", "fast answer", "brief"],
+      "replies": [
+        "Sure {userName}, ask away. I am ready.",
+        "Go ahead. Quick question, quick answer.",
+        "Listening. What is the question?"
+      ]
+    },
+    {
+      "id": "long_sitting",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["bahut der se baith", "zyada der se baithna", "sitting too long", "long sitting", "ghante se baith"],
+      "replies": [
+        "{userName}, zyada der se baithna kamar ke liye kharab hai. Abhi 2 minute ke liye khade ho jao.",
+        "Prolonged sitting is harmful. Stand up, stretch, and move for at least 2 minutes.",
+        "Chair se uthke bas ek round ghar mein laga ao {userName}. 2 minute ka kaam hai."
+      ]
+    },
+    {
+      "id": "wrist_pain",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["wrist pain", "haath dard", "typing dard", "hand pain", "carpal tunnel"],
+      "replies": [
+        "{userName}, wrist pain serious hai. Type karna thoda band karo, wrist ko rest do.",
+        "Wrist stretch: rotate gently 10 times each direction. Then rest 5 minutes.",
+        "Repetitive typing causes strain. Take micro-breaks every 30 minutes from typing."
+      ]
+    },
+    {
+      "id": "vitamin_supplement",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["vitamin", "supplement", "medicine", "dawai", "tablet", "dawa"],
+      "replies": [
+        "Did you take your medicine today {userName}?",
+        "Health reminder: supplements and medicines on time please.",
+        "Note to self {userName}: medicine time. Don't skip it."
+      ]
+    },
+    {
+      "id": "fruits_healthy",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["fruits khaye", "healthy food", "salad", "fruits", "vegetables", "green food"],
+      "replies": [
+        "Great choice {userName}. Healthy food = sharp mind.",
+        "Excellent. What you eat directly affects your energy and focus.",
+        "Wah. Fruits aur greens best fuel hain brain ke liye."
+      ]
+    },
+    {
+      "id": "junk_food",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["chips", "junk food", "pizza", "burger", "fast food", "junk", "oily food"],
+      "replies": [
+        "Occasional junk is fine {userName}, but keep it limited. Energy crash comes fast.",
+        "Heavy junk food leads to afternoon slump. Pair it with water at least.",
+        "Treat yourself, but note: sugary and oily food kills afternoon focus."
+      ]
+    },
+    {
+      "id": "check_time",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["time kya hai", "what time", "kitne baje", "time check", "clock"],
+      "replies": [
+        "Check the time in the extension header {userName}. It is always visible.",
+        "Time is shown at the top of the assistant panel.",
+        "Look at the top left of the assistant — time is displayed there."
+      ]
+    },
+    {
+      "id": "how_long_working",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["kitne time se kaam", "how long working", "work duration", "kab se kaam", "work streak"],
+      "replies": [
+        "Check the Wellness tab {userName} for your work duration and break history.",
+        "Your work session duration is tracked in the Activity section.",
+        "The dashboard shows how long you have been active today."
+      ]
+    },
+    {
+      "id": "how_many_tasks",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["kitne task", "how many tasks", "pending count", "tasks remaining", "kya pending hai"],
+      "replies": [
+        "Open the Tasks tab to see all pending items {userName}.",
+        "Your tasks list is in the Tasks section. Let me know if you want to add or update.",
+        "Task count is visible in the Tasks tab. Check the pending ones."
+      ]
+    },
+    {
+      "id": "weather_today",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["aaj ka mausam", "today weather", "kaisa mausam", "bahar kaisa", "rain aayegi"],
+      "replies": [
+        "Weather check kar raha hu {userName}. Tell me the city if it is different from your saved one.",
+        "I will fetch the weather for your city. Just say 'weather' and I will get it.",
+        "Ask me 'weather in [city]' and I will show you the current forecast."
+      ]
+    },
+    {
+      "id": "feeling_positive",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["feeling good", "bahut achha lag raha", "positive feel", "productive feel", "flow state"],
+      "replies": [
+        "That feeling is gold {userName}. Protect your focus time right now.",
+        "Flow state! Do your hardest task now — this is the best time.",
+        "Use this positive energy. Tackle the most important thing while you are in this zone."
+      ]
+    },
+    {
+      "id": "zone_out",
+      "intent": "thinking",
+      "emotion": "thinking",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["zoned out", "daydream", "khayalon mein", "space out", "mann kahin aur"],
+      "replies": [
+        "Mind wandered? Normal hai {userName}. 3 deep breaths, then pick up where you left.",
+        "Come back {userName}. Write one sentence about what you were supposed to do next.",
+        "Mind wandering is okay. Gently bring it back to the current task."
+      ]
+    },
+    {
+      "id": "imposter_syndrome",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["imposter syndrome", "nahi kar sakta", "main kaafi nahi", "not good enough", "fake feel"],
+      "replies": [
+        "{userName}, everyone feels this sometimes. Focus on what you have already achieved.",
+        "Imposter syndrome means you care about doing well. That is actually a strength.",
+        "You were hired or chosen for a reason. Trust that. Keep showing up."
+      ]
+    },
+    {
+      "id": "asking_about_time",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["kab break", "when break", "break ka time", "rest kab", "kab ruke"],
+      "replies": [
+        "Break har 50-60 minute mein lena achha hota hai {userName}. Set a recurring reminder.",
+        "I will remind you every hour for a short break if you want.",
+        "Ideal: 25 minutes work, 5 minutes break. Or 50 min work, 10 min break."
+      ]
+    },
+    {
+      "id": "what_to_do_next",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["ab kya karu", "next kya", "what to do", "kya karna chahiye", "guide me"],
+      "replies": [
+        "Tell me your pending tasks and I will help you pick the best next step {userName}.",
+        "What is on your to-do list right now? Let us prioritize together.",
+        "Next action should be the smallest useful step toward your current goal. What is it?"
+      ]
+    },
+    {
+      "id": "remind_tomorrow",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["kal remind karo", "tomorrow reminder", "kal yaad dilana", "remind me tomorrow"],
+      "replies": [
+        "Set a reminder for tomorrow through the Reminders section {userName}.",
+        "I can set a reminder for tomorrow. What time and what message?",
+        "Tell me the time and task for tomorrow's reminder."
+      ]
+    },
+    {
+      "id": "cant_decide",
+      "intent": "thinking",
+      "emotion": "thinking",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["decision nahi le pa raha", "confused about choice", "kya choose karu", "both seem good", "indecisive"],
+      "replies": [
+        "Ek test {userName}: agar sirf ek rasta hota toh kaunsa choose karte? Wahi sahi hai aksar.",
+        "Set a 2 minute timer. When it ends, just pick one. Most decisions are reversible.",
+        "Ask: which option aligns more with your long-term goal? That one."
+      ]
+    },
+    {
+      "id": "presentation_done",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["presentation di", "demo diya", "client ko dikhaya", "present kar diya"],
+      "replies": [
+        "Well done {userName}! How did it go?",
+        "Great job. Presentations take courage — and you did it.",
+        "Excellent. Note feedback and celebrate the completion."
+      ]
+    },
+    {
+      "id": "feature_request",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["feature chahiye", "add karo", "new feature", "improvement suggest", "idea hai"],
+      "replies": [
+        "Good idea {userName}. Note it down and share with the team.",
+        "Feature ideas are valuable. Document it clearly with use case and benefit.",
+        "That sounds useful. Write it as: who needs it, what problem it solves, and basic flow."
+      ]
+    },
+    {
+      "id": "extension_settings",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["settings kahan", "settings kaise", "api key kahan", "language setting", "name change"],
+      "replies": [
+        "Settings are in the last tab of the navigation bar {userName}.",
+        "Open the Settings tab to update name, city, API key, voice, and wellness options.",
+        "Everything is configurable in Settings: AI provider, voice, reminders, theme."
+      ]
+    },
+    {
+      "id": "mic_permission",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["mic allow", "microphone permission", "allow mic", "mic permission kaise", "voice nahi chal raha"],
+      "replies": [
+        "Mic permission ke liye: Chrome address bar mein lock icon click karo → Microphone → Allow.",
+        "Allow microphone: Chrome Settings → Privacy → Site Settings → Microphone → Allow.",
+        "Click the mic icon in the chat — it will prompt you to allow. Once allowed, voice will work."
+      ]
+    },
+    {
+      "id": "language_setting",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["language kaise change", "hindi setting", "hinglish mode", "language change", "bhasha"],
+      "replies": [
+        "Language Setting mein change karo {userName} — English, Hindi, ya Hinglish choose karo.",
+        "Go to Settings → Language to set Hindi or Hinglish mode.",
+        "Settings mein Language option hai. Wahan se Hindi ya Hinglish select karo."
+      ]
+    },
+    {
+      "id": "voice_language",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["voice language", "hindi voice", "english voice", "recognition language", "speech language"],
+      "replies": [
+        "Voice language Settings mein change hota hai {userName}. hi-IN for Hindi, en-IN for Hinglish.",
+        "For Hinglish, use en-IN voice language in settings. It understands Indian English well.",
+        "Settings → Voice → Voice Language mein apni preferred language set karo."
+      ]
+    },
+    {
+      "id": "stress_management",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["stress management", "stress kam kaise", "stress reduce", "burnout", "mental health"],
+      "replies": [
+        "{userName}, burnout se bachne ke liye: regular breaks, clear work hours, aur kuch enjoyable karo daily.",
+        "Stress signal hai ke kuch change karna hai. Identify what is draining you most right now.",
+        "Mental health matters more than any deadline {userName}. Pause, breathe, reassess."
+      ]
+    },
+    {
+      "id": "think_out_loud",
+      "intent": "thinking",
+      "emotion": "thinking",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["soch raha hu", "thinking", "let me think", "one second", "socho"],
+      "replies": [
+        "Take your time {userName}. I am listening.",
+        "Think it through. I am here.",
+        "No rush. Process it fully, then tell me."
+      ]
+    },
+    {
+      "id": "ask_price",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["price", "cost", "rate", "kitna paisa", "fee", "charges", "pricing"],
+      "replies": [
+        "I am a personal productivity assistant {userName}. I don't have real-time pricing data.",
+        "For product pricing, please check the official website directly.",
+        "I can help you draft a pricing negotiation email or compare features, but not live prices."
+      ]
+    },
+    {
+      "id": "personal_relationship",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["relationship", "gf", "bf", "partner", "breakup", "fight", "family problem"],
+      "replies": [
+        "Personal matters are important {userName}. Give yourself time and space to process.",
+        "Relationship difficulties are hard. Take a short break from work if your mind is elsewhere.",
+        "It's okay to not be fully productive when personal things are heavy. Be gentle with yourself."
+      ]
+    },
+    {
+      "id": "success_celebrate",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["mila", "mil gaya", "ho gaya", "success", "cleared", "achha hua", "win"],
+      "replies": [
+        "Yes! {userName} that is a win. Celebrate it, even briefly.",
+        "Congratulations. One step further. What is the next milestone?",
+        "Wah {userName}! Success milna hard work ka result hai. Enjoy this moment."
+      ]
+    },
+    {
+      "id": "failure_cope",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["fail hua", "nahi mila", "rejected", "loss", "nahi hua", "didn't work"],
+      "replies": [
+        "Setbacks are part of every journey {userName}. What can you learn from this?",
+        "It did not work out this time. That is okay. Rest, then re-approach.",
+        "Failure is data {userName}. It tells you what to adjust. What will you do differently?"
+      ]
+    },
+    {
+      "id": "quick_math",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["calculate", "math", "jod", "ghatao", "multiply", "divide", "percent", "calculate karo"],
+      "replies": [
+        "I can do basic math. Tell me the calculation {userName}.",
+        "Share the numbers and I will calculate for you.",
+        "What is the math problem? Tell me and I will solve it."
+      ]
+    },
+    {
+      "id": "dictionary_meaning",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["meaning", "matlab", "define", "what is", "kya hota hai", "explain this word"],
+      "replies": [
+        "Share the word or term and I will explain its meaning.",
+        "Tell me the word and I will explain what it means.",
+        "I can explain common terms and concepts. What word do you need defined?"
+      ]
+    },
+    {
+      "id": "translate",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["translate", "anuvad", "hindi mein kya hota", "english mein kya", "bolo hindi mein"],
+      "replies": [
+        "Tell me the word or phrase and which language you need {userName}.",
+        "Share the text and target language — I will help translate.",
+        "What needs translation? Word, phrase, or sentence?"
+      ]
+    },
+    {
+      "id": "shortcut_keys",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["shortcut", "keyboard shortcut", "ctrl", "hotkey", "fast typing", "keyboard trick"],
+      "replies": [
+        "Common shortcuts {userName}: Ctrl+C copy, Ctrl+V paste, Ctrl+Z undo, Ctrl+S save, Alt+Tab switch app.",
+        "For Chrome: Ctrl+T new tab, Ctrl+W close tab, Ctrl+L address bar, Ctrl+D bookmark.",
+        "VS Code shortcuts: Ctrl+P file search, Ctrl+Shift+P command, Ctrl+/ comment toggle."
+      ]
+    },
+    {
+      "id": "clean_desk",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["messy desk", "clean desk", "organize", "clutter", "table saaf karo"],
+      "replies": [
+        "A clean workspace = a clearer mind {userName}. 5 minute desk cleanup can reset your focus.",
+        "Clutter kills focus. Spend 5 minutes clearing your desk before starting deep work.",
+        "Table organize karo — ek clear space ek clear mind banata hai."
+      ]
+    },
+    {
+      "id": "laptop_slow",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["laptop slow", "computer slow", "pc hang", "system slow", "ram full"],
+      "replies": [
+        "Laptop slow? Close unused tabs and apps. Check RAM usage in Task Manager.",
+        "Restart once a day {userName}. It clears memory and speeds things up.",
+        "Too many Chrome tabs are the most common cause of slowness. Close what you don't need."
+      ]
+    },
+    {
+      "id": "too_many_tabs",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["too many tabs", "bahut tabs", "tabs zyada", "browser heavy", "tabs close"],
+      "replies": [
+        "{userName}, close tabs you are not using right now. Less tabs = faster browser + better focus.",
+        "Tab overload. Use one tab rule: if not needed in 30 minutes, close it.",
+        "Bookmark important tabs and close the rest. Your RAM and focus will thank you."
+      ]
+    },
+    {
+      "id": "phone_addiction",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["phone addiction", "phone zyada use", "screen time high", "phone dependency", "mobile se dur"],
+      "replies": [
+        "Put phone in another room during focused work {userName}. Out of sight, out of mind.",
+        "Screen time high? Set app timers. 30 min max for social media per day.",
+        "Phone addiction starts with notifications. Turn off non-essential ones now."
+      ]
+    },
+    {
+      "id": "digital_detox",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["digital detox", "screen free", "no phone day", "offline day", "unplug"],
+      "replies": [
+        "Digital detox idea {userName}: weekend mein Sunday ko no-screen morning try karo.",
+        "One offline hour per day makes a big difference in mental clarity.",
+        "Screen-free time helps your brain recharge. Try it for one evening this week."
+      ]
+    },
+    {
+      "id": "good_posture_tip",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["posture tip", "baithne ka sahi tarika", "ergonomic chair", "monitor height", "sitting correct"],
+      "replies": [
+        "Good posture checklist {userName}: feet flat, back supported, screen at eye level, elbows at 90 degrees.",
+        "Raise your monitor so the top is at eye level — this prevents neck strain.",
+        "Invest in a good chair or lumbar support {userName}. Back health is long-term."
+      ]
+    },
+    {
+      "id": "dry_eyes",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["dry eyes", "aankhein sukhna", "eye dry", "blinking less", "screen dry eyes"],
+      "replies": [
+        "Dry eyes from screen? Blink consciously every 5 seconds for a minute {userName}.",
+        "Reduce screen brightness and increase font size to reduce eye strain.",
+        "Use night mode or eye comfort mode on screen {userName}. Blue light filter helps."
+      ]
+    },
+    {
+      "id": "dark_mode",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["dark mode", "dark theme", "light mode", "theme change", "night mode"],
+      "replies": [
+        "Dark mode toggle is in Settings → Theme {userName}.",
+        "Dark mode is easier on the eyes in low light. Change it in Settings.",
+        "Settings mein Theme option hai. Dark ya light choose karo."
+      ]
+    },
+    {
+      "id": "caffeine_limit",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["too much coffee", "chai zyada", "caffeine", "multiple coffee", "3rd coffee"],
+      "replies": [
+        "{userName}, 2-3 cups of tea/coffee is fine. Beyond that, it can increase anxiety.",
+        "Chai/coffee after 3 PM can affect sleep quality. Be mindful.",
+        "Caffeine dependency builds up. Pair every cup with a glass of water."
+      ]
+    },
+    {
+      "id": "stretching_guide",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["stretch kaise", "stretching guide", "office stretch", "desk exercise", "chair yoga"],
+      "replies": [
+        "Quick desk stretch {userName}: neck rolls, shoulder shrugs, wrist circles, seated twist — 30 sec each.",
+        "At desk: reach arms up, hold 5 sec. Roll shoulders back 10 times. Twist left and right gently.",
+        "Stand and do 10 calf raises, then stretch your arms above head. 2 minutes total."
+      ]
+    },
+    {
+      "id": "breathing_exercise",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["breathing exercise", "breath control", "saans ka exercise", "pranayam", "box breathing"],
+      "replies": [
+        "Box breathing {userName}: 4 sec in, hold 4, out 4, hold 4. Repeat 4 times. Instant calm.",
+        "Deep breathing: breathe in 4 counts, out 6 counts. Do this 5 times to reduce stress.",
+        "Pranayam tip: Anulom-Vilom — alternate nostril breathing — 5 minutes daily for focus."
+      ]
+    },
+    {
+      "id": "productivity_tips",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["productivity tips", "kaam jaldi kaise", "zyada kaise karo", "efficient kaise bano", "tips do"],
+      "replies": [
+        "Top 3 tips {userName}: single-task focus, time blocks, and energy-based scheduling.",
+        "Productivity hack: do your hardest task in the first 2 hours of your day.",
+        "Energy management > time management. Schedule creative work when energy is highest."
+      ]
+    },
+    {
+      "id": "night_work",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["raat ko kaam", "late night work", "2 baje kaam", "night shift", "overtime"],
+      "replies": [
+        "Late night work {userName}? Enable night mode, reduce brightness, and take eye breaks often.",
+        "If working nights regularly, prioritize sleep quality — blackout curtains and consistent sleep time.",
+        "Raat ka kaam thaka deta hai. Try to finish most critical work during daylight."
+      ]
+    },
+    {
+      "id": "urgent_task",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["urgent", "emergency", "jaldi karo", "asap", "immediately", "abhi karna hai"],
+      "replies": [
+        "Urgent task mode {userName}. Close everything else. Notifications off. Focus fully.",
+        "For urgent work: identify the minimum viable output, do that first, polish after.",
+        "Abhi sirf ek kaam. Urgent = full attention. Start now {userName}."
+      ]
+    },
+    {
+      "id": "ask_suggestion",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["suggestion do", "kya karu", "advise karo", "guide karo", "help karo", "batao"],
+      "replies": [
+        "Tell me the situation clearly {userName} and I will give my best suggestion.",
+        "Context doge toh better advice dunga. Kya ho raha hai exactly?",
+        "Share the details {userName}. What is the decision or challenge you are facing?"
+      ]
+    },
+    {
+      "id": "long_break",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["long break lena", "holiday", "chutti", "vacation", "day off", "leave lena"],
+      "replies": [
+        "Chutti zaruri hai {userName}. Rest aur recharge productivity ke liye essential hai.",
+        "Taking a real break is productive. Your brain needs recovery time.",
+        "Plan your leave {userName}. Breaks prevent burnout and improve long-term performance."
+      ]
+    },
+    {
+      "id": "app_crash",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["app crash", "crash hua", "freeze", "hang hua", "not responding", "force close"],
+      "replies": [
+        "App crash? Force close and reopen. If continues, restart browser {userName}.",
+        "For extension issues: chrome://extensions → reload extension → refresh page.",
+        "Crash ho raha hai? Clear browser cache first, then try again."
+      ]
+    },
+    {
+      "id": "data_loss",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["data lost", "file delete", "kaam gaya", "save nahi hua", "data gone"],
+      "replies": [
+        "Data loss? Check Trash/Recycle bin first {userName}. Many files can be recovered.",
+        "For unsaved documents: some apps auto-save. Check recovery options in the app.",
+        "Going forward: Ctrl+S frequently and use auto-save or cloud backup."
+      ]
+    },
+    {
+      "id": "backup_reminder",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["backup", "save file", "cloud save", "google drive", "data backup"],
+      "replies": [
+        "Regular backup is important {userName}. Use Google Drive, GitHub, or external drive.",
+        "3-2-1 backup rule: 3 copies, 2 different media, 1 offsite. At minimum, use cloud.",
+        "Save important work to cloud regularly. Local files can be lost anytime."
+      ]
+    },
+    {
+      "id": "password_tip",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["password", "pasword tip", "password manager", "strong password", "secure password"],
+      "replies": [
+        "Use a password manager {userName}. 1Password, Bitwarden, or even Chrome's saved passwords.",
+        "Strong password = 12+ characters with mix of letters, numbers, and symbols.",
+        "Never reuse passwords across sites. A manager generates and stores them safely."
+      ]
+    },
+    {
+      "id": "focus_music_type",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["kaunsa music", "which music focus", "music for work", "best study music", "work playlist"],
+      "replies": [
+        "Best for deep work {userName}: lo-fi, brown noise, or classical piano — no lyrics.",
+        "Try rain sounds or white noise for focused writing and coding sessions.",
+        "Binaural beats and ambient music are great for sustained concentration."
+      ]
+    },
+    {
+      "id": "ask_for_joke",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["joke suno", "funny bolo", "joke sunao", "make me laugh", "something funny"],
+      "replies": [
+        "Why do programmers prefer dark mode? Because light attracts bugs! 😄",
+        "Coding aur relationship mein kya common hai? Dono mein aksar bugs rehte hain {userName}! 😂",
+        "A developer's prayer: May my code work the first time and my coffee be strong."
+      ]
+    },
+    {
+      "id": "gratitude",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["grateful", "shukar hai", "thankful", "gratitude", "achha din", "khush hu"],
+      "replies": [
+        "Gratitude is powerful {userName}. Noting what is going well shifts your mindset.",
+        "Achha hai {userName}. Gratitude ka habit banao — roz 3 cheez note karo jo achha tha.",
+        "Glad you are feeling grateful. Carry that energy into your work today."
+      ]
+    },
+    {
+      "id": "vision_board",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["vision board", "goals visual", "dream board", "future goals", "long term plan"],
+      "replies": [
+        "Vision board {userName}: collect images and words that represent your goals. Review it daily.",
+        "Long-term goals need regular reminders. Create a simple list and read it every morning.",
+        "Where do you want to be in 1 year? Writing that down makes it 2x more likely to happen."
+      ]
+    },
+    {
+      "id": "gratitude_journal",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["journal", "diary likhna", "roz likhna", "journaling", "notebook"],
+      "replies": [
+        "5 minute journaling {userName}: 3 things grateful for, 1 goal for today, 1 positive affirmation.",
+        "Daily journal reduces stress and builds self-awareness. Start with 5 minutes.",
+        "Write freely — no grammar, no judgment. Just dump thoughts on paper daily."
+      ]
+    },
+    {
+      "id": "end_of_day_review",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["end of day", "din khatam", "review karo", "day close", "shutdown routine"],
+      "replies": [
+        "Day close routine {userName}: mark tasks done, note 1 win, write tomorrow's top 3 tasks.",
+        "Before shutting down: close work apps, note pending items, and step away fully.",
+        "End of day shutdown ritual builds strong boundaries between work and rest."
+      ]
+    },
+    {
+      "id": "monday_motivation",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["monday", "somvar", "week start", "new week", "monday motivation"],
+      "replies": [
+        "Happy Monday {userName}. Set your top 3 goals for the week — not 30, just 3.",
+        "New week, fresh start. Pick up from where you left off and keep moving forward.",
+        "Monday mein best kaam karo. Baaki week easier lagti hai jab Monday productive ho."
+      ]
+    },
+    {
+      "id": "friday_feeling",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["friday", "shukravar", "week end", "weekend coming", "friday feeling"],
+      "replies": [
+        "Friday hai {userName}! Wrap up pending work and plan a proper weekend rest.",
+        "Happy Friday. Finish strong today and then fully disconnect this weekend.",
+        "Last push of the week. Ek task aur complete karo phir weekend enjoy karo."
+      ]
+    },
+    {
+      "id": "already_took_break",
+      "intent": "positive",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["break le liya", "rest kar liya", "fresh hu", "wapas aa gaya", "ready hu ab"],
+      "replies": [
+        "Great. You are refreshed {userName}. Pick your next task and get into it.",
+        "Break done. Now: pick one task, set a timer, and work focused.",
+        "Recharged? Perfect. What is the priority task for the next session?"
+      ]
+    },
+    {
+      "id": "brain_dump",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["brain dump", "sab likh do", "thoughts nikalo", "mind clear", "overthinking"],
+      "replies": [
+        "Brain dump karo {userName}: jo bhi mann mein hai sab kagaz pe likh do. Filter mat karo.",
+        "When overwhelmed: write everything out. Then sort into: do, delegate, defer, delete.",
+        "Overthinking kam hoga jab sab thoughts outside ho jayenge. Write it all out."
+      ]
+    },
+    {
+      "id": "2_minute_rule",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["2 minute rule", "small task", "quick task", "jaldi karo", "fast task"],
+      "replies": [
+        "2 minute rule {userName}: agar koi kaam 2 minute mein hota hai toh abhi karo, list mein mat daalo.",
+        "Quick tasks done immediately prevent pile-up. Apply 2-minute rule to small items.",
+        "If it takes less than 2 minutes, just do it now {userName}. Don't delay small things."
+      ]
+    },
+    {
+      "id": "saying_no",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["na kaise bolo", "how to say no", "refuse kaise", "decline", "no kehna"],
+      "replies": [
+        "Saying no is a skill {userName}. 'I can't take this on right now' is a complete sentence.",
+        "No kehne se rishte nahi toot'te — unclear boundaries toot'te hain.",
+        "Polite no: 'I appreciate you thinking of me, but I can't commit to this right now.'"
+      ]
+    },
+    {
+      "id": "deep_work",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["deep work", "intense focus", "no distraction work", "zone mein", "concentration max"],
+      "replies": [
+        "Deep work session {userName}: phone off, notifications blocked, one task, 90 minute block.",
+        "For deep work: same time daily, same place, no internet if possible for that period.",
+        "Deep work is a superpower. Most people never achieve it due to constant interruptions."
+      ]
+    },
+    {
+      "id": "shallow_work",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["emails", "meetings", "shallow work", "administrative", "admin tasks", "replies"],
+      "replies": [
+        "Schedule shallow work in batches {userName} — emails and meetings at specific times, not throughout.",
+        "Reply to emails in 2 batches: morning and after lunch. Not constantly.",
+        "Admin and communication tasks drain focus. Batch them together to protect deep work time."
+      ]
+    },
+    {
+      "id": "asking_stats",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["aaj kitna kiya", "stats", "kya pura kiya", "productivity data", "numbers batao"],
+      "replies": [
+        "Check the Activity tab for today's detailed stats {userName}.",
+        "Your productivity data is in the Activity section — time, scores, and sites.",
+        "Dashboard shows a quick overview, Activity tab shows full breakdown."
+      ]
+    },
+    {
+      "id": "task_switch",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["task switch", "alag kaam", "multitask", "ek saath do kaam", "context switch"],
+      "replies": [
+        "Context switching kills productivity {userName}. Finish one task before starting next.",
+        "Multitasking is a myth. You are actually fast-switching and losing 20 min each switch.",
+        "If you must switch: note where you left off in writing, then switch. Makes return easier."
+      ]
+    },
+    {
+      "id": "not_sure_what_to_ask",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "listen",
+      "state": "speaking",
+      "keywords": ["umm", "hmm", "uhhh", "well", "ek second", "soch raha hu kya puchhun"],
+      "replies": [
+        "Take your time {userName}. I am here.",
+        "No rush. Think it out and tell me when ready.",
+        "Listening. Whenever you are ready, just speak."
+      ]
+    },
+    {
+      "id": "done_for_today",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "wave",
+      "state": "speaking",
+      "keywords": ["done for today", "aaj ka kaam khatam", "finish for today", "logging off", "band kar raha"],
+      "replies": [
+        "Great work today {userName}. Rest well and come back fresh tomorrow.",
+        "Aaj ka kaam khatam. Laptop band karo aur properly rest karo.",
+        "Well done wrapping up {userName}. Tomorrow's list ready? Then fully switch off."
+      ]
+    },
+    {
+      "id": "health_check_general",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["health check", "body kaise hai", "feeling how", "wellbeing check", "kaisa feel"],
+      "replies": [
+        "Quick wellness check {userName}: water, food, posture, eye break — all done today?",
+        "How is your body feeling right now? Any pain or discomfort?",
+        "Body signals matter. Agar kuch feel ho raha hai, take action now not later."
+      ]
+    },
+    {
+      "id": "learning_new_skill",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["new skill", "seekhna chahta", "course karna", "skill add", "upskill"],
+      "replies": [
+        "New skill: 20 hours of deliberate practice is enough to go from zero to basic {userName}.",
+        "Break the skill into sub-skills. Learn and practice the most important 20% first.",
+        "Best learning method: watch/read 30%, practice 70%. Output beats input always."
+      ]
+    },
+    {
+      "id": "travel_work",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["travel karna hai", "trip", "journey", "travel mode", "working while travelling"],
+      "replies": [
+        "Travelling {userName}? Sync your files to cloud and carry mobile hotspot as backup.",
+        "Travel work tip: identify offline-capable tasks for when there is no internet.",
+        "Set boundaries on travel: specific work hours, rest time, and enjoy the journey."
+      ]
+    },
+    {
+      "id": "home_distraction",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["ghar pe distract", "family distract", "noise ghar mein", "home distraction", "kids disturbing"],
+      "replies": [
+        "Home distractions are real {userName}. Use headphones, close door, and set clear work hours.",
+        "Communicate your work hours to family. A simple signal like 'headphones on = do not disturb'.",
+        "If noise is a problem, try white noise or lo-fi through headphones."
+      ]
+    },
+    {
+      "id": "idea_capture",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["idea aaya", "idea hai", "good idea", "capture idea", "note idea"],
+      "replies": [
+        "Capture it immediately {userName}. Ideas are fragile — they vanish fast if not written.",
+        "Tell me and I will save it as a note. Or use the Notes tab.",
+        "Good ideas need immediate capture. Write it now, refine it later."
+      ]
+    },
+    {
+      "id": "thank_wellness",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "happy",
+      "state": "speaking",
+      "keywords": ["thanks for reminder", "reminder ke liye thanks", "good reminder", "helpful alert", "useful nudge"],
+      "replies": [
+        "Glad it was helpful {userName}. Your wellness is always my first priority.",
+        "That is why I am here — to keep you healthy and productive.",
+        "Achha hai ke aapne notice kiya. I will keep looking out for you {userName}."
+      ]
+    },
+    {
+      "id": "paani_kitna_piya",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["kitna paani piya", "water intake", "hydration today", "paani goal", "how much water"],
+      "replies": [
+        "Target: 8 glasses ya 2-3 litre daily {userName}. Aaj kitna ho gaya?",
+        "Minimum 6-8 glasses per day. Har break mein ek ghut se start karo.",
+        "Hydration tracker: ek glass morning, ek after each meal, ek before sleep — easy 6 glasses."
+      ]
+    },
+    {
+      "id": "reminder_list",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["reminders kya hain", "reminder list", "active reminders", "kya set hai", "mera reminder"],
+      "replies": [
+        "Reminders tab mein dekho {userName} — sab active reminders wahan hain.",
+        "Open Reminders section to see all your active and completed reminders.",
+        "Your reminders are managed in the Reminders tab. Check there."
+      ]
+    },
+    {
+      "id": "kaam_kitna_bacha",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["kitna kaam bacha", "how much left", "remaining work", "kya bacha", "kab khatam"],
+      "replies": [
+        "Tasks tab mein pending items dikhenge {userName}. Kitne pending hain wahan check karo.",
+        "Remaining work ka idea Tasks section se milega. How many are pending?",
+        "Tell me your pending tasks verbally and I will help prioritize."
+      ]
+    },
+    {
+      "id": "energy_low",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["energy low", "thaka hua", "low energy", "drained", "no energy", "uthna nahi chahta"],
+      "replies": [
+        "{userName}, low energy ke 3 main reasons: poor sleep, dehydration, ya long sitting. Check these.",
+        "Energy drop? Paani piyo, 5 minute bahar jao, ya 10 minute rest karo. Then reassess.",
+        "Low energy is your body asking for something. What has been missing today — sleep, food, or movement?"
+      ]
+    },
+    {
+      "id": "peak_hours",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["peak hours", "best time to work", "productive time", "best focus time", "kab kaam karu"],
+      "replies": [
+        "Most people's peak hours are 9-11 AM and 3-5 PM {userName}. Use these for important work.",
+        "Track yourself: when do you feel most alert? Do hard tasks then, easy ones in low-energy periods.",
+        "Morning hours often best for deep work {userName}. Protect that time from meetings and emails."
+      ]
+    },
+    {
+      "id": "no_motivation_today",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["motivation nahi", "feel nahi", "mann nahi kaam ka", "karna nahi", "bored"],
+      "replies": [
+        "{userName}, motivation follows action — not the other way. Start for 5 minutes only.",
+        "Low motivation days happen. Do one tiny task to break the inertia.",
+        "Karana nahi lagta? Set 10 minute timer. Kaam shuru karo. Aksar momentum aa jaata hai."
+      ]
+    },
+    {
+      "id": "system_update",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["update pending", "windows update", "mac update", "software update", "os update"],
+      "replies": [
+        "Schedule updates for end of day or weekend {userName}. Don't update mid-work.",
+        "Pending updates? Do them after your work is saved and wrapped up.",
+        "Updates can be scheduled for off-hours. Don't let them interrupt your focus block."
+      ]
+    },
+    {
+      "id": "presentation_nerves",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["nervous before presentation", "scared to present", "ghabra raha", "presentation fear", "public speaking"],
+      "replies": [
+        "Presentation nerves are normal {userName}. Breathe deeply, focus on content not audience.",
+        "Before presenting: 5 deep breaths, slow your speaking pace, make eye contact with one friendly face.",
+        "Nervousness = energy. Channel it into enthusiasm. You know your content — that is what matters."
+      ]
+    },
+    {
+      "id": "client_unhappy",
+      "intent": "warning",
+      "emotion": "alert",
+      "gesture": "alert",
+      "state": "speaking",
+      "keywords": ["client unhappy", "client naraaz", "bad feedback", "client complaint", "not satisfied"],
+      "replies": [
+        "Listen fully first {userName}. Acknowledge, understand, then respond. Don't get defensive.",
+        "Client complaint: note the specific issue, ask clarifying questions, then propose a solution.",
+        "Unhappy client is an opportunity to build stronger trust if handled well."
+      ]
+    },
+    {
+      "id": "ask_what_i_did",
+      "intent": "question",
+      "emotion": "neutral",
+      "gesture": "think",
+      "state": "speaking",
+      "keywords": ["aaj maine kya kiya", "what did i do today", "my activity today", "recap karo", "din batao"],
+      "replies": [
+        "Your daily activity is in the Summary tab {userName}. It shows your full day recap.",
+        "Check Daily Summary for a complete view of what you accomplished today.",
+        "Summary tab mein milega {userName} — tasks, focus time, wellness, productivity score."
+      ]
+    },
+    {
+      "id": "weather_tip",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["aaj baarish", "rain ho rahi", "sunny bahar", "weather tip", "mausam"],
+      "replies": [
+        "Weather affects mood and energy. Cloudy days can feel draining — plan lighter tasks.",
+        "Barish ho rahi hai? Perfect indoor focus day. Keep chai nearby {userName}.",
+        "Sunny day? Take your break outside — natural light and fresh air boost afternoon energy."
+      ]
+    },
+    {
+      "id": "kya_kha_raha",
+      "intent": "question",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["kya kha raha", "what eating", "food right now", "kya khaya", "meal kya hai"],
+      "replies": [
+        "Kya kha rahe ho {userName}? Hope it is healthy and filling.",
+        "Good that you are eating. Don't rush — take a proper meal break.",
+        "Meal time should be screen-free {userName}. Enjoy your food fully."
+      ]
+    },
+    {
+      "id": "team_meeting_done",
+      "intent": "success",
+      "emotion": "happy",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["meeting ho gayi", "standup done", "call ho gaya", "meeting khatam"],
+      "replies": [
+        "Meeting done. Now protect your next focus block {userName}. What is the next task?",
+        "Post-meeting: note 3 action items before you forget them.",
+        "Meeting khatam. Note action items aur phir kaam pe wapas aao."
+      ]
+    },
+    {
+      "id": "code_review",
+      "intent": "explaining",
+      "emotion": "neutral",
+      "gesture": "explain",
+      "state": "speaking",
+      "keywords": ["code review", "pr review", "pull request", "review karo", "check my code"],
+      "replies": [
+        "Code review checklist {userName}: logic correct, edge cases covered, naming clear, no duplicates.",
+        "For PR review: test locally first, read the diff carefully, and comment with questions not criticism.",
+        "When reviewing: focus on what the code does, not how you would have done it differently."
+      ]
+    },
+    {
+      "id": "ek_aur_kaam",
+      "intent": "reminder",
+      "emotion": "neutral",
+      "gesture": "nod",
+      "state": "speaking",
+      "keywords": ["ek aur kaam", "one more task", "thoda aur", "bas ek kaam", "last task"],
+      "replies": [
+        "Okay {userName}, ek aur karo. But track it so you don't slip into more tasks accidentally.",
+        "One more task — set a time limit so it stays contained.",
+        "Sure. Ek specific task — time bound karo aur phir proper wrap up karo."
+      ]
+    }
+  ]
+}
